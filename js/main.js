@@ -58,31 +58,6 @@
     window.addEventListener("scroll", updateNavShadow, { passive: true });
   }
 
-  /* ---- Scroll reveal (fade + rise) ---- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if (revealEls.length) {
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
-      );
-      revealEls.forEach(function (el) {
-        io.observe(el);
-      });
-    } else {
-      revealEls.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-    }
-  }
-
   /* ---- Custom foreground / background parallax ----
      Layers carry data-parallax-speed: a multiplier applied to how far
      the layer travels relative to normal scroll. <1 = slower (background),
@@ -149,16 +124,4 @@
     });
   }
 
-  /* ---- RSVP form (client-side only demo) ---- */
-  var rsvpForm = document.querySelector(".rsvp-form");
-  if (rsvpForm) {
-    rsvpForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var success = document.querySelector(".rsvp-form__success");
-      rsvpForm.classList.add("is-hidden");
-      if (success) {
-        success.classList.add("is-visible");
-      }
-    });
-  }
 })();

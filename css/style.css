@@ -34,10 +34,19 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body);
   background: var(--cream);
   color: var(--olive-dark);
   -webkit-font-smoothing: antialiased;
+}
+
+body > main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 img {
@@ -391,21 +400,6 @@ body.nav-open {
   height: auto;
 }
 
-/* ===================================================================
-   Scroll reveal
-=================================================================== */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -420,11 +414,6 @@ body.nav-open {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   .hero-content {
     animation: none;
@@ -623,6 +612,7 @@ body.nav-open {
   gap: 40px;
   max-width: 1200px;
   margin: 56px auto 0;
+  text-align: left;
 }
 
 .feature-card {
@@ -640,16 +630,16 @@ body.nav-open {
 .feature-card h5 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--coral);
-  margin: 0 0 8px;
+  margin: 0 0 -14px;
 }
 
 .feature-card p {
   color: var(--coral);
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: -0.2px;
 }
 
@@ -909,18 +899,30 @@ body.nav-open {
 
 .rsvp-hero-section {
   background: var(--blue-dark);
+  flex: 1;
+  min-height: 480px;
   padding: 100px var(--container-pad);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.rsvp-hero-section__inner {
+  display: flex;
+  align-items: stretch;
   gap: 64px;
-  align-items: center;
+  width: 100%;
+  max-width: var(--container-max);
 }
 
 .rsvp-hero-section__text {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 40px;
+  text-align: center;
 }
 
 .rsvp-hero-section h3 {
@@ -933,94 +935,15 @@ body.nav-open {
 }
 
 .rsvp-hero-section__photo {
+  flex: 1;
   border-radius: 16px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
 }
 
 .rsvp-hero-section__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.rsvp-form-section {
-  background: var(--cream);
-  padding: 90px var(--container-pad);
-}
-
-.rsvp-form {
-  max-width: 640px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.rsvp-form__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.rsvp-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 14px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--olive-dark);
-  font-weight: 700;
-}
-
-.rsvp-form input,
-.rsvp-form select,
-.rsvp-form textarea {
-  font-family: var(--font-body);
-  font-size: 16px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 2px solid var(--olive-light);
-  background: var(--white);
-  color: var(--olive-dark);
-}
-
-.rsvp-form input:focus,
-.rsvp-form select:focus,
-.rsvp-form textarea:focus {
-  outline: none;
-  border-color: var(--coral);
-}
-
-.rsvp-form button {
-  align-self: center;
-  margin-top: 12px;
-}
-
-.rsvp-form__note {
-  font-size: 13px;
-  color: var(--olive-dark);
-  opacity: 0.7;
-  text-align: center;
-}
-
-.rsvp-form__success {
-  display: none;
-  text-align: center;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 28px;
-  color: var(--olive-dark);
-  padding: 40px 0;
-}
-
-.rsvp-form__success.is-visible {
-  display: block;
-}
-
-.rsvp-form.is-hidden {
-  display: none;
 }
 
 /* ===================================================================
@@ -1084,12 +1007,17 @@ body.nav-open {
     margin: 0 auto;
   }
 
-  .rsvp-hero-section {
-    grid-template-columns: 1fr;
+  .rsvp-hero-section__inner {
+    flex-direction: column;
   }
 
   .rsvp-hero-section__photo {
-    order: -1;
+    flex: none;
+    height: 320px;
+  }
+
+  .rsvp-hero-section__photo img {
+    object-position: center 20%;
   }
 }
 
@@ -1155,10 +1083,6 @@ body.nav-open {
     transform: scale(1.7);
     transform-origin: center 30%;
     object-position: center 30%;
-  }
-
-  .rsvp-form__row {
-    grid-template-columns: 1fr;
   }
 
   .site-footer {
