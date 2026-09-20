@@ -24,23 +24,23 @@
 
   <nav class="site-nav">
     <a class="nav-logo" href="/">
-      <img src="assets/vectors/monogram-nav.svg" alt="Alanna &amp; Caleb" />
+      <img class="nav-logo__img nav-logo__img--light" src="assets/vectors/monogram-nav.svg" alt="Alanna &amp; Caleb" />
+      <img class="nav-logo__img nav-logo__img--dark" src="assets/vectors/monogram-coral.svg" alt="Alanna &amp; Caleb" />
     </a>
     <div class="nav-links">
       <a href="details">Details</a>
       <a href="travel">Travel</a>
       <a href="faq">FAQ</a>
-      <a href="rsvp">RSVP</a>
+      <a href="https://withjoy.com/alannacalebwedding/rsvp" target="_blank" rel="noopener">RSVP</a>
     </div>
     <button class="nav-menu-toggle" type="button" aria-label="Toggle menu" aria-controls="mobile-nav">MENU</button>
   </nav>
 
   <div class="mobile-nav-panel" id="mobile-nav">
-    <a href="/">Home</a>
     <a href="details">Details</a>
     <a href="travel">Travel</a>
     <a href="faq">FAQ</a>
-    <a href="rsvp">RSVP</a>
+    <a class="btn-pill" href="https://withjoy.com/alannacalebwedding/rsvp" target="_blank" rel="noopener">RSVP</a>
   </div>
 
   <header class="home-header">
@@ -68,10 +68,22 @@
         <img src="assets/images/nav-tiles-bg.jpg" alt="" loading="lazy" />
       </div>
       <div class="nav-tiles__grid">
-        <a class="nav-tile" href="details">Details</a>
-        <a class="nav-tile" href="travel">Travel</a>
-        <a class="nav-tile" href="faq">FAQ</a>
-        <a class="nav-tile" href="rsvp">RSVP</a>
+        <a class="nav-tile" href="details">
+          <img class="nav-tile__icon" src="assets/vectors/nav-icon-rings.svg" alt="" />
+          Details
+        </a>
+        <a class="nav-tile" href="travel">
+          <img class="nav-tile__icon" src="assets/vectors/nav-icon-suitcase.svg" alt="" />
+          Travel
+        </a>
+        <a class="nav-tile" href="faq">
+          <img class="nav-tile__icon" src="assets/vectors/nav-icon-question.svg" alt="" />
+          FAQ
+        </a>
+        <a class="nav-tile" href="https://withjoy.com/alannacalebwedding/rsvp" target="_blank" rel="noopener">
+          <img class="nav-tile__icon" src="assets/vectors/nav-icon-letter.svg" alt="" />
+          RSVP
+        </a>
       </div>
     </section>
 
@@ -99,7 +111,7 @@
       <div class="rsvp-band__content">
         <h2>RSVP</h2>
         <p>We can’t wait to celebrate with you! Please RSVP by February XX, 2027.</p>
-        <a class="btn-pill" href="rsvp">RSVP</a>
+        <a class="btn-pill" href="https://withjoy.com/alannacalebwedding/rsvp" target="_blank" rel="noopener">RSVP</a>
       </div>
     </section>
   </main>
@@ -109,6 +121,18 @@
     <img src="assets/vectors/monogram-footer.svg" alt="" />
     <span>BROOKLYN, NY</span>
   </footer>
+
+  <div class="lightbox" id="gallery-lightbox" aria-hidden="true">
+    <div class="lightbox__stage">
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19" /></svg>
+      </button>
+      <img class="lightbox__image" src="" alt="" />
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19" /></svg>
+      </button>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
