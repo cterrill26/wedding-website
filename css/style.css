@@ -547,8 +547,8 @@ body.nav-open {
 
 .journey__canvas {
   width: auto;
-  max-width: min(94vw, 800px);
-  max-height: 56vh;
+  max-width: min(94vw, 1600px);
+  max-height: 112vh;
   height: auto;
   min-width: 0;
   display: block;
