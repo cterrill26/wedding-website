@@ -124,6 +124,98 @@
     });
   }
 
+  /* ---- Journey map scroll animation ----
+     13 keyframes picked from the original animation at points of highest
+     visual change, drawn to a canvas. The section scrolls normally (no
+     pinning/freezing) — the frame shown just tracks how far the section
+     has traveled through the viewport. The last frame loads first as an
+     immediate static fallback, and is also the final state left in place
+     for prefers-reduced-motion instead of wiring up the scroll listener. */
+  var journeySection = document.querySelector(".journey");
+  var journeyCanvas = document.querySelector(".journey__canvas");
+
+  if (journeySection && journeyCanvas) {
+    var journeyCtx = journeyCanvas.getContext("2d");
+    var journeyFrameUrls = [
+      "assets/images/journey/frame-00.jpg",
+      "assets/images/journey/frame-01.jpg",
+      "assets/images/journey/frame-02.jpg",
+      "assets/images/journey/frame-03.jpg",
+      "assets/images/journey/frame-04.jpg",
+      "assets/images/journey/frame-05.jpg",
+      "assets/images/journey/frame-06.jpg",
+      "assets/images/journey/frame-07.jpg",
+      "assets/images/journey/frame-08.jpg",
+      "assets/images/journey/frame-09.jpg",
+      "assets/images/journey/frame-10.jpg"
+    ];
+    var journeyImages = [];
+    var journeyCurrentFrame = -1;
+    var journeyTicking = false;
+
+    var drawJourneyFrame = function (index) {
+      var img = journeyImages[index];
+      if (!img || index === journeyCurrentFrame) {
+        return;
+      }
+      journeyCurrentFrame = index;
+      if (journeyCanvas.width !== img.naturalWidth) {
+        journeyCanvas.width = img.naturalWidth;
+        journeyCanvas.height = img.naturalHeight;
+      }
+      journeyCtx.clearRect(0, 0, journeyCanvas.width, journeyCanvas.height);
+      journeyCtx.drawImage(img, 0, 0);
+    };
+
+    var JOURNEY_START_AT = 0.25;
+    var JOURNEY_FINISH_AT = 0.65;
+
+    var onJourneyScroll = function () {
+      var rect = journeySection.getBoundingClientRect();
+      var viewportH = window.innerHeight;
+      var span = viewportH + rect.height;
+      var rawProgress = Math.min(1, Math.max(0, (viewportH - rect.top) / span));
+      var progress = Math.min(1, Math.max(0, (rawProgress - JOURNEY_START_AT) / (JOURNEY_FINISH_AT - JOURNEY_START_AT)));
+      drawJourneyFrame(Math.round(progress * (journeyFrameUrls.length - 1)));
+      journeyTicking = false;
+    };
+
+    var requestJourneyUpdate = function () {
+      if (!journeyTicking) {
+        window.requestAnimationFrame(onJourneyScroll);
+        journeyTicking = true;
+      }
+    };
+
+    var lastFrame = new Image();
+    lastFrame.onload = function () {
+      var lastIndex = journeyFrameUrls.length - 1;
+      journeyImages[lastIndex] = lastFrame;
+      journeyCurrentFrame = lastIndex;
+      journeyCanvas.width = lastFrame.naturalWidth;
+      journeyCanvas.height = lastFrame.naturalHeight;
+      journeyCtx.drawImage(lastFrame, 0, 0);
+
+      if (!reduceMotion) {
+        journeyFrameUrls.forEach(function (url, i) {
+          if (i === lastIndex) {
+            return;
+          }
+          var img = new Image();
+          img.onload = function () {
+            journeyImages[i] = img;
+          };
+          img.src = url;
+        });
+        journeyCurrentFrame = -1;
+        onJourneyScroll();
+        window.addEventListener("scroll", requestJourneyUpdate, { passive: true });
+        window.addEventListener("resize", requestJourneyUpdate);
+      }
+    };
+    lastFrame.src = journeyFrameUrls[journeyFrameUrls.length - 1];
+  }
+
   /* ---- Gallery lightbox ---- */
   var galleryImgs = Array.prototype.slice.call(
     document.querySelectorAll(".gallery__grid img")

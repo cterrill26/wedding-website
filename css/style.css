@@ -538,8 +538,20 @@ body.nav-open {
   object-position: center 20%;
 }
 
-.section-gap {
-  height: 480px;
+.journey {
+  background: var(--cream);
+  padding: 16px var(--container-pad);
+  display: flex;
+  justify-content: center;
+}
+
+.journey__canvas {
+  width: auto;
+  max-width: min(94vw, 800px);
+  max-height: 56vh;
+  height: auto;
+  min-width: 0;
+  display: block;
 }
 
 .nav-tiles {
@@ -1168,6 +1180,18 @@ body.lightbox-open {
 }
 
 @media (max-width: 640px) {
+  .journey {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .journey__canvas {
+    max-width: 100%;
+    max-height: 62vh;
+  }
+
   .home-header {
     min-height: 0;
     padding-top: 16px;
