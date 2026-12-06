@@ -21,6 +21,8 @@ Changes made on the site that the Figma file doesn't have yet. Tick items off on
   - Family Gathering: "Saturday at noon, June 5, 2027" / "Exact time and location TBD—stay tuned!"
   - Figma says "Friday, June 4, 2027" / "Saturday, June 5, 2027" and "Time and location TBD—stay tuned!".
 
+- [ ] **Password page → text field:** typed text is coral (#FF5656), the same color as the box around it, and the "Password" placeholder is coral at 60% opacity. No white outline when the field is selected.
+
 ## Earlier differences from Figma (already on the site)
 
 - [ ] **FAQ question order:** use the mobile order everywhere. Figma desktop has "Is there parking?" before "What time should I arrive?"; swap them on desktop.
