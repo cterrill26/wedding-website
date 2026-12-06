@@ -17,7 +17,7 @@
   --font-display: "Gelasio", Georgia, serif;
   --font-body: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
 
-  --nav-height: 85px;
+  --nav-height: 73px;
   --container-max: 1200px;
   --container-pad: clamp(24px, 5vw, 64px);
 
@@ -83,7 +83,7 @@ p {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--coral);
+  background: var(--cream-hero);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,55 +95,94 @@ p {
 }
 
 .gate-box {
-  background: var(--cream-hero);
-  border-radius: 20px;
-  padding: 48px 40px;
-  max-width: 380px;
+  background: var(--coral);
+  border-radius: 16px;
+  padding: 46px 100px;
+  max-width: 744px;
   width: 100%;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  box-shadow: 0 30px 60px rgba(55, 72, 10, 0.3);
+  gap: 31px;
+  box-shadow: none;
 }
 
 .gate-box__logo {
-  width: 72px;
+  width: 78px;
   height: auto;
-  margin-bottom: 4px;
 }
 
 .gate-box p {
-  color: var(--coral);
-  font-size: 15px;
-  line-height: 1.4;
+  color: var(--cream-hero);
+  font-size: 24px;
+  line-height: 1.2;
 }
 
 .gate-box input {
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
   width: 100%;
+  height: 60px;
   font-family: var(--font-body);
-  font-size: 16px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 2px solid var(--pink-light);
-  background: var(--white);
+  font-size: 18px;
+  padding: 0 20px;
+  border-radius: 500px;
+  border: none;
+  background: var(--cream-hero);
   color: var(--olive-dark);
   text-align: center;
 }
 
 .gate-box input:focus {
-  outline: none;
-  border-color: var(--coral);
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
 }
 
-.gate-box button {
-  width: 100%;
-  margin-top: 4px;
+@media (min-width: 981px) {
+  .hero:not(:has(p)) {
+    padding: 129px var(--container-pad) 147px;
+  }
+}
+
+@media (max-width: 980px) {
+  .gate-box {
+    max-width: 474px;
+    padding: 46px 35px;
+  }
+
+  .gate-box__logo {
+    width: 70px;
+  }
+
+  .gate-box p {
+    font-size: 16px;
+  }
+
+  .gate-box input {
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gate-box {
+    max-width: 251px;
+    padding: 45px 30px;
+  }
+
+  .gate-box__logo {
+    width: 65px;
+  }
+
+  .gate-box input {
+    height: 40px;
+  }
 }
 
 .gate-box__error {
-  color: var(--coral);
+  color: var(--white);
   font-weight: 700;
   font-size: 13px;
   margin: 0;
@@ -160,15 +199,11 @@ p {
   right: 0;
   z-index: 100;
   background: var(--coral);
-  padding: 20px var(--container-pad);
+  padding: 14px var(--container-pad);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: box-shadow 0.3s var(--ease), background 0.3s var(--ease);
-}
-
-.site-nav.is-scrolled {
-  box-shadow: 0 6px 20px rgba(55, 72, 10, 0.18);
+  transition: background 0.3s var(--ease);
 }
 
 body.nav-open .site-nav {
@@ -284,7 +319,7 @@ body.nav-open {
 }
 
 .hero-content {
-  max-width: 960px;
+  max-width: 1400px;
   margin: 0 auto;
   color: var(--coral);
   opacity: 0;
@@ -327,12 +362,19 @@ body.nav-open {
   border-radius: 500px;
   padding: 22px 40px;
   cursor: pointer;
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: transform 0.3s var(--ease);
+}
+
+/* Centered pill under its column (Travel: Book our hotel block) */
+.btn-pill--center {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .btn-pill:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(255, 86, 86, 0.35);
 }
 
 /* ===================================================================
@@ -353,24 +395,35 @@ body.nav-open {
 
 .rsvp-band__bg {
   position: absolute;
-  inset: -12% -10%;
+  inset: -12% 0;
   z-index: 0;
   will-change: transform;
 }
 
+/* Photo framing measured from the Figma preview: --bg-w is the photo's
+   width relative to the band, --bg-x/--bg-y the point of the photo that
+   sits at the band's centre (where the parallax offset is zero). */
+.rsvp-band__bg img,
+.nav-tiles__bg img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--bg-w);
+  max-width: none;
+  height: auto;
+  transform: translate(calc(var(--bg-x) * -1), calc(var(--bg-y) * -1));
+}
+
 .rsvp-band__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 40%;
-  transform: scale(1.5);
-  transform-origin: center 40%;
+  --bg-w: 188%;
+  --bg-x: 50%;
+  --bg-y: 49.6%;
 }
 
 .rsvp-band__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(30, 40, 6, 0.68);
+  background: rgba(55, 72, 10, 0.55);
   z-index: 1;
 }
 
@@ -404,7 +457,7 @@ body.nav-open {
 
 .site-footer {
   background: var(--pink-light);
-  padding: 40px var(--container-pad);
+  padding: clamp(48px, 3.9vw, 70px) var(--container-pad);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -421,7 +474,7 @@ body.nav-open {
 }
 
 .site-footer img {
-  width: 60px;
+  width: 80px;
   height: auto;
 }
 
@@ -538,20 +591,25 @@ body.nav-open {
   object-position: center 20%;
 }
 
-.journey {
-  background: var(--cream);
-  padding: 16px var(--container-pad);
+.timeline {
+  background: var(--blue-light);
+  padding: 0;
   display: flex;
   justify-content: center;
 }
 
-.journey__canvas {
-  width: auto;
-  max-width: min(94vw, 1600px);
-  max-height: 112vh;
+.timeline__image {
+  /* Figma: ~47% of the desktop frame width; full width on tablet/mobile.
+     The GIF carries its own blue padding. */
+  width: min(47vw, 1000px);
   height: auto;
-  min-width: 0;
   display: block;
+}
+
+@media (max-width: 980px) {
+  .timeline__image {
+    width: min(100%, 820px);
+  }
 }
 
 .nav-tiles {
@@ -561,7 +619,7 @@ body.nav-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 480px;
+  min-height: 580px;
 }
 
 .nav-tiles__bg {
@@ -572,9 +630,17 @@ body.nav-open {
 }
 
 .nav-tiles__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  --bg-w: 102%;
+  --bg-x: 50.1%;
+  --bg-y: 49.9%;
+}
+
+@media (max-width: 980px) {
+  .nav-tiles__bg img {
+    --bg-w: 104%;
+    --bg-x: 50.4%;
+    --bg-y: 45%;
+  }
 }
 
 .nav-tiles__grid {
@@ -582,8 +648,8 @@ body.nav-open {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  max-width: 1360px;
+  gap: 48px;
+  max-width: 1362px;
   width: 100%;
 }
 
@@ -591,7 +657,7 @@ body.nav-open {
   background: var(--pink-light);
   border-radius: 20px;
   padding: 40px 20px;
-  min-height: 220px;
+  min-height: 263px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -604,7 +670,7 @@ body.nav-open {
   font-size: clamp(20px, 2vw, 32px);
   color: var(--coral);
   text-align: center;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: transform 0.35s var(--ease);
 }
 
 .nav-tile__icon {
@@ -615,16 +681,17 @@ body.nav-open {
 
 .nav-tile:hover {
   transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(55, 72, 10, 0.2);
 }
 
 .gallery {
-  background: var(--blue-light);
-  padding: 90px var(--container-pad);
+  background: var(--cream);
+  padding: 81px var(--container-pad);
 }
 
 .gallery__grid {
-  max-width: 1360px;
+  max-width: 1362px;
+  aspect-ratio: 1362 / 1161;
+  grid-template-rows: minmax(0, 1fr);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -636,14 +703,14 @@ body.nav-open {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-height: 0;
 }
 
 .gallery__grid img {
   width: 100%;
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
   min-height: 0;
-  border-radius: 4px;
   object-fit: cover;
   cursor: zoom-in;
   transition: opacity 0.2s var(--ease);
@@ -688,7 +755,6 @@ body.lightbox-open {
   max-height: 88vh;
   width: auto;
   height: auto;
-  border-radius: 8px;
   object-fit: contain;
 }
 
@@ -766,39 +832,49 @@ body.lightbox-open {
 
 .feature-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 40px;
-  max-width: 1200px;
+  max-width: 1580px;
   margin: 56px auto 0;
-  text-align: left;
 }
 
 .feature-card {
+  background: var(--olive-light);
+  border-radius: 16px;
+  padding: 30px;
+  min-height: 181px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.feature-card__image {
-  background: var(--olive-dark);
-  border-radius: 16px;
-  aspect-ratio: 4 / 3;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
 }
 
 .feature-card h5 {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--coral);
-  margin: 0 0 -14px;
+  color: var(--olive-dark);
+  margin: 0;
 }
 
 .feature-card p {
-  color: var(--coral);
+  color: var(--olive-dark);
   font-size: 20px;
   letter-spacing: -0.2px;
+  margin: 0;
+}
+
+/* Stacked lines in one card with a small gap (Details: Additional Events) */
+.feature-card__line {
+  display: block;
+}
+
+.feature-card__line + .feature-card__line {
+  margin-top: 0.35em;
 }
 
 .info-block {
@@ -812,6 +888,41 @@ body.lightbox-open {
 .info-block--venue {
   background: var(--olive-dark);
   color: var(--cream);
+}
+
+.extra-events {
+  background: var(--olive-dark);
+  color: var(--cream);
+  padding: 90px var(--container-pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.extra-events__card {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.extra-events__icon {
+  width: auto;
+  height: 120px;
+  align-self: flex-start;
+}
+
+.extra-events__card h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 50px;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.extra-events__card p {
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .info-block--schedule {
@@ -830,12 +941,13 @@ body.lightbox-open {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 700;
-  font-size: 42px;
+  font-size: 50px;
+  letter-spacing: -1.5px;
   margin: 0 0 20px;
 }
 
 .info-block p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
@@ -843,8 +955,16 @@ body.lightbox-open {
   text-decoration: underline;
 }
 
+.info-block a.btn-pill {
+  text-decoration: none;
+}
+
+.hotel-block-note > p:first-child strong {
+  text-decoration: underline;
+}
+
 .info-block__map {
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -988,9 +1108,9 @@ body.lightbox-open {
 
 .faq-section {
   background: var(--olive-light);
-  padding: 90px var(--container-pad);
+  padding: 71px max(var(--container-pad), calc((100% - 1348px) / 2));
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 622fr 678fr;
   gap: 48px;
   align-items: center;
 }
@@ -1001,7 +1121,7 @@ body.lightbox-open {
 
 .faq-illustration img {
   width: 100%;
-  max-width: 560px;
+  max-width: 622px;
   margin: 0 auto;
 }
 
@@ -1014,20 +1134,22 @@ body.lightbox-open {
 .faq-row {
   background: var(--cream);
   border-radius: 16px;
-  padding: 26px 30px;
+  padding: 30px;
 }
 
 .faq-row h5 {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 700;
-  font-size: 22px;
-  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1;
+  margin: 0 0 16px;
   color: var(--olive-dark);
 }
 
 .faq-row p {
-  font-size: 15px;
+  font-size: 18px;
+  line-height: 1.2;
   color: var(--olive-dark);
 }
 
@@ -1125,25 +1247,69 @@ body.lightbox-open {
     height: clamp(280px, 86vw, 720px);
   }
 
+  /* Figma tablet: 4 tiles in a row, 230px band */
+  .nav-tiles {
+    min-height: 0;
+    padding: 49px 24px;
+  }
+
   .nav-tiles__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 118px);
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .nav-tile {
+    min-height: 132px;
+    padding: 12px 6px;
+    gap: 8px;
+    font-size: 18px;
+    border-radius: 12px;
+  }
+
+  .nav-tile__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Figma tablet/mobile gallery: rows of 2 / 1 / 2 */
+  .gallery {
+    padding: 52px 24px;
   }
 
   .gallery__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+    grid-template-rows: none;
+    max-width: 608px;
+    gap: 26px;
   }
 
-  .gallery__col:nth-child(3) {
-    grid-column: span 2;
+  .gallery__col {
+    flex-direction: row;
+    gap: 26px;
   }
+
+  .gallery__grid img {
+    height: 100%;
+  }
+
+  .gallery__col:nth-child(1) { aspect-ratio: 608 / 380; }
+  .gallery__col:nth-child(2) { aspect-ratio: 608 / 713; }
+  .gallery__col:nth-child(3) { aspect-ratio: 608 / 434; }
 
   .feature-cards {
     grid-template-columns: 1fr 1fr;
   }
 
   .info-block,
-  .info-block--flights {
+  .info-block--flights,
+  .extra-events {
     grid-template-columns: 1fr;
+  }
+
+  .extra-events__icon {
+    height: 100px;
   }
 
   .info-block--venue .info-block__map,
@@ -1180,16 +1346,8 @@ body.lightbox-open {
 }
 
 @media (max-width: 640px) {
-  .journey {
-    padding-top: 8px;
-    padding-bottom: 8px;
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-
-  .journey__canvas {
-    max-width: 100%;
-    max-height: 62vh;
+  .extra-events__icon {
+    height: 80px;
   }
 
   .home-header {
@@ -1198,26 +1356,26 @@ body.lightbox-open {
     padding-bottom: 64px;
   }
 
-  .home-header__logo {
-    transform: scale(1.15);
-  }
-
   .home-header__meta {
     font-size: clamp(10px, 2.8vw, 13px);
   }
 
   .home-header__meta--date {
     top: 0;
-    left: -5%;
+    left: 0;
   }
 
   .home-header__meta--venue {
     bottom: 0;
-    right: -5%;
+    right: 0;
   }
 
   .feature-cards {
     grid-template-columns: 1fr;
+  }
+
+  .nav-tiles {
+    padding: 40px 24px;
   }
 
   .nav-tiles__grid {
@@ -1229,6 +1387,8 @@ body.lightbox-open {
     min-height: 140px;
     padding: 20px 12px;
     gap: 10px;
+    font-size: 20px;
+    border-radius: 20px;
   }
 
   .nav-tile__icon {
@@ -1236,33 +1396,678 @@ body.lightbox-open {
     height: 42px;
   }
 
-  .gallery__grid {
-    grid-template-columns: 1fr;
-  }
-
+  .gallery__grid,
   .gallery__col {
-    flex-direction: row;
-    gap: 12px;
+    gap: 15px;
   }
 
-  .gallery__col:nth-child(3) {
-    grid-column: span 1;
-  }
+  .gallery__col:nth-child(1) { aspect-ratio: 327 / 235; }
+  .gallery__col:nth-child(2) { aspect-ratio: 327 / 405; }
+  .gallery__col:nth-child(3) { aspect-ratio: 327 / 181; }
 
   .nav-tiles__bg img {
-    transform: scale(1.8);
-    transform-origin: center 0%;
-    object-position: center 0%;
+    --bg-w: 104%;
+    --bg-x: 50.4%;
+    --bg-y: 41.9%;
   }
 
   .rsvp-band__bg img {
-    transform: scale(1.7);
-    transform-origin: center 30%;
-    object-position: center 30%;
+    --bg-w: 215.2%;
+    --bg-x: 52.1%;
+    --bg-y: 59.5%;
   }
 
   .site-footer {
     flex-wrap: wrap;
     gap: 16px;
   }
+}
+
+/* ===================================================================
+   Mobile type & spacing — taken from the Figma 375px frames
+=================================================================== */
+
+@media (max-width: 640px) {
+  /* Nav: 57px tall */
+  .site-nav {
+    padding: 11px 24px;
+  }
+
+  .nav-logo {
+    width: 33px;
+    height: 35px;
+  }
+
+  /* Page heroes */
+  .hero {
+    padding: 53px 24px 80px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    line-height: 1.17;
+    letter-spacing: -1.26px;
+    margin: 0 0 10px;
+  }
+
+  .hero p {
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.16px;
+    max-width: 273px;
+    margin: 0 auto;
+  }
+
+  .hero:has(.feature-cards) {
+    padding-bottom: 34px;
+  }
+
+  .feature-cards {
+    gap: 18px;
+    margin-top: 34px;
+  }
+
+  .feature-card {
+    min-height: 113px;
+    padding: 30px;
+  }
+
+  .feature-card h5 {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  /* Content sections */
+  .info-block,
+  .extra-events {
+    padding: 48px 24px;
+    gap: 40px;
+  }
+
+  .info-block--venue .info-block__map,
+  .info-block--accommodations .info-block__map {
+    order: 0;
+  }
+
+  .info-block__icon {
+    width: auto;
+    height: 64px;
+    margin-bottom: 20px;
+  }
+
+  .info-block h3,
+  .extra-events__card h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.72px;
+    margin: 0 0 16px;
+  }
+
+  .info-block p,
+  .extra-events__card p,
+  .hotel-block-note {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .info-block [style*="margin-top: 16px"],
+  .hotel-block-note [style*="margin-top: 12px"] {
+    margin-top: 17px !important;
+  }
+
+  .info-block--accommodations ul {
+    gap: 2px;
+  }
+
+  .info-block__map {
+    aspect-ratio: 327 / 230;
+  }
+
+  .hotel-block-note {
+    margin-top: 16px;
+  }
+
+  .info-block .btn-pill[style] {
+    margin-top: 16px !important;
+  }
+
+  .extra-events__card {
+    gap: 26px;
+  }
+
+  .extra-events__card h3 {
+    margin: 0;
+  }
+
+  .extra-events__icon {
+    height: 80px;
+  }
+
+  /* Schedule: text first, then the list */
+  .info-block--schedule .schedule-list {
+    order: 2;
+  }
+
+  .schedule-row {
+    padding: 30px;
+  }
+
+  .schedule-row h5 {
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: -0.24px;
+    margin: 0 0 16px;
+  }
+
+  .schedule-row p {
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: -0.12px;
+  }
+
+  /* Travel recommendations */
+  .reccs {
+    padding: 45px 24px;
+  }
+
+  .reccs__heading {
+    margin-bottom: 48px;
+  }
+
+  .reccs__heading h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.72px;
+    margin: 0 0 9px;
+  }
+
+  .reccs__heading p {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .reccs__grid {
+    gap: 48px;
+  }
+
+  .reccs__card {
+    padding: 30px 25px;
+  }
+
+  .reccs__card-head {
+    margin-bottom: 16px;
+  }
+
+  .reccs__card-head h3 {
+    font-size: 16px;
+  }
+
+  .reccs__card-head img {
+    width: 44px;
+  }
+
+  .reccs__card p {
+    font-size: 14px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  /* FAQ */
+  .faq-section {
+    padding: 40px 24px 12px;
+    gap: 32px;
+  }
+
+  .faq-illustration {
+    max-width: 277px;
+  }
+
+  .faq-row {
+    padding: 24px;
+  }
+
+  .faq-row h5 {
+    font-size: 16px;
+    line-height: 1;
+    margin: 0 0 12px;
+  }
+
+  .faq-row p {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .thank-you {
+    padding: 16px 31px 41px;
+  }
+
+  .thank-you p {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  /* RSVP band: 270px tall */
+  .rsvp-band {
+    padding: 58px 24px;
+  }
+
+  .rsvp-band__content {
+    gap: 24px;
+  }
+
+  .rsvp-band h2,
+  .rsvp-band h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.72px;
+  }
+
+  .rsvp-band p {
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: -0.12px;
+    max-width: 313px;
+  }
+
+  .btn-pill,
+  .rsvp-band .btn-pill {
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    padding: 17px 30px;
+  }
+
+  /* Home gallery */
+  .gallery {
+    padding: 38px 24px;
+  }
+
+  /* Footer: 102px tall, single row */
+  .site-footer {
+    padding: 30px 24px;
+    gap: 17px;
+    flex-wrap: nowrap;
+    font-size: 10px;
+    letter-spacing: -0.1px;
+  }
+
+  .site-footer img {
+    width: 40px;
+  }
+}
+
+/* ===================================================================
+   Tablet type & spacing — taken from the Figma 800px frames
+=================================================================== */
+
+@media (min-width: 641px) and (max-width: 980px) {
+  .hero {
+    padding: 45px 64px 56px;
+  }
+
+  .hero h1 {
+    font-size: 64px;
+    line-height: 1.17;
+    margin: 0 0 16px;
+  }
+
+  .hero p {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .feature-cards {
+    grid-template-columns: repeat(2, 324px);
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .feature-card {
+    min-height: 126px;
+    padding: 27px 30px;
+  }
+
+  .feature-card h5 {
+    font-size: 20px;
+  }
+
+  .feature-card p {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .info-block,
+  .extra-events {
+    padding: 56px max(24px, calc((100% - 604px) / 2));
+    gap: 48px;
+  }
+
+  .info-block--flights {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .info-block--venue .info-block__map,
+  .info-block--accommodations .info-block__map {
+    order: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  .info-block--schedule .schedule-list {
+    order: 2;
+  }
+
+  .info-block__icon {
+    width: auto;
+    height: 90px;
+    margin-bottom: 24px;
+  }
+
+  .info-block h3,
+  .extra-events__card h3 {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 24px;
+  }
+
+  .extra-events__card h3 {
+    margin: 0;
+  }
+
+  .info-block p,
+  .extra-events__card p,
+  .hotel-block-note {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .info-block [style*="margin-top: 16px"],
+  .hotel-block-note [style*="margin-top: 12px"] {
+    margin-top: 19px !important;
+  }
+
+  .hotel-block-note {
+    margin-top: 32px;
+  }
+
+  .extra-events__icon {
+    height: 100px;
+  }
+
+  .schedule-row {
+    padding: 30px;
+  }
+
+  .schedule-row h5 {
+    font-size: 20px;
+    line-height: 1;
+    margin: 0 0 16px;
+  }
+
+  .schedule-row p {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .reccs {
+    padding: 49px 24px;
+  }
+
+  .reccs__heading {
+    margin-bottom: 48px;
+  }
+
+  .reccs__heading h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 0 0 9px;
+  }
+
+  .reccs__heading p {
+    font-size: 16px;
+  }
+
+  .reccs__grid {
+    grid-template-columns: repeat(2, 286px);
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .reccs__card {
+    padding: 34px 25px;
+  }
+
+  .reccs__card-head h3 {
+    font-size: 20px;
+  }
+
+  .reccs__card-head img {
+    width: 50px;
+  }
+
+  .reccs__card p {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .rsvp-band {
+    padding: 90px 24px;
+  }
+
+  .rsvp-band h2,
+  .rsvp-band h3 {
+    font-size: 36px;
+  }
+
+  .rsvp-band p {
+    font-size: 16px;
+  }
+}
+
+/* ===================================================================
+   Desktop refinements — from the Figma 1800px frames / site preview
+=================================================================== */
+
+@media (min-width: 981px) {
+  /* Shared 1362px content column (same as the gallery) */
+  .info-block,
+  .extra-events {
+    padding-left: max(var(--container-pad), calc((100% - 1362px) / 2));
+    padding-right: max(var(--container-pad), calc((100% - 1362px) / 2));
+  }
+
+  .hero {
+    padding-top: 52px;
+    padding-bottom: 89px;
+  }
+
+  .hero:has(.feature-cards) {
+    padding-bottom: 52px;
+  }
+
+  .hero h1 {
+    line-height: 1.17;
+    margin-bottom: 24px;
+  }
+
+  .hero p {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.24px;
+  }
+
+  .feature-cards {
+    margin-top: 48px;
+  }
+
+  .feature-card {
+    min-height: 221px;
+  }
+
+  .info-block {
+    padding-top: 71px;
+    padding-bottom: 71px;
+  }
+
+  .info-block__icon {
+    width: auto;
+    height: 88px;
+    margin-bottom: 20px;
+  }
+
+  .info-block h3 {
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .info-block p,
+  .hotel-block-note,
+  .info-block--accommodations ul {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .info-block [style*="margin-top: 16px"],
+  .hotel-block-note [style*="margin-top: 12px"] {
+    margin-top: 24px !important;
+  }
+
+  .info-block--accommodations ul {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .btn-pill {
+    padding: 24px 48px;
+  }
+
+  .schedule-row {
+    padding: 30px;
+  }
+
+  .schedule-row h5 {
+    font-size: 24px;
+    line-height: 1;
+    margin: 0 0 16px;
+  }
+
+  .schedule-row p {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .reccs {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .reccs__heading {
+    margin-bottom: 48px;
+  }
+
+  .reccs__heading p {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .reccs__card {
+    padding: 36px 50px;
+  }
+
+  .reccs__card p {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .rsvp-band {
+    padding-top: clamp(100px, 8.4vw, 150px);
+    padding-bottom: clamp(100px, 8.4vw, 150px);
+  }
+
+  .rsvp-band p {
+    max-width: 490px;
+  }
+
+  .site-footer {
+    font-size: clamp(17px, 1.2vw, 21px);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+  .info-block--accommodations ul {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .info-block--accommodations ul {
+    font-size: 14px;
+    gap: 2px;
+  }
+
+  /* Figma mobile nav tiles: small 2x2, 230px band */
+  .nav-tiles {
+    padding: 16px 24px;
+  }
+
+  .nav-tiles__grid {
+    grid-template-columns: repeat(2, 107px);
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-tile {
+    min-height: 94px;
+    padding: 8px 4px;
+    gap: 4px;
+    font-size: 17px;
+    border-radius: 12px;
+  }
+}
+
+/* ===================================================================
+   Mobile text bump — user asked for slightly larger text than Figma
+=================================================================== */
+
+@media (max-width: 640px) {
+  .hero p { font-size: 17px; max-width: 290px; }
+
+  .feature-card h5 { font-size: 17px; }
+  .feature-card p { font-size: 15px; }
+
+  .info-block h3,
+  .extra-events__card h3,
+  .reccs__heading h2,
+  .rsvp-band h2,
+  .rsvp-band h3 { font-size: 26px; }
+
+  .info-block p,
+  .extra-events__card p,
+  .hotel-block-note,
+  .info-block--accommodations ul,
+  .reccs__card p,
+  .thank-you p { font-size: 15px; }
+
+  .reccs__heading p { font-size: 17px; }
+  .reccs__card-head h3 { font-size: 18px; }
+
+  .schedule-row h5,
+  .faq-row h5 { font-size: 17px; }
+
+  .schedule-row p,
+  .faq-row p,
+  .rsvp-band p { font-size: 13px; }
+
+  .btn-pill,
+  .rsvp-band .btn-pill { font-size: 12px; }
+
+  .site-footer { font-size: 11px; }
 }

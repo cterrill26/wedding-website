@@ -8,16 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,700;1,400;1,500;1,700&family=Host+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
 </head>
 <body>
 
   <div class="gate-overlay" id="site-gate">
     <form class="gate-box" id="gate-form">
-      <img class="gate-box__logo" src="assets/vectors/monogram-footer.svg" alt="Alanna &amp; Caleb" />
-      <p>Enter the password to view Alanna &amp; Caleb's wedding site.</p>
+      <img class="gate-box__logo" src="assets/vectors/monogram-nav.svg" alt="Alanna &amp; Caleb" />
+      <p>Please enter the password to view Alanna &amp; Caleb&rsquo;s wedding website</p>
       <input type="password" id="gate-password" placeholder="Password" autocomplete="off" required />
-      <button class="btn-pill" type="submit">Enter</button>
       <p class="gate-box__error" id="gate-error" hidden>Incorrect password, please try again.</p>
     </form>
   </div>
@@ -51,19 +50,20 @@
 
     <div class="feature-cards">
       <div class="feature-card">
-        <div class="feature-card__image"></div>
         <h5>Venue</h5>
         <p>Brooklyn Botanic Garden Palm House, Brooklyn, NY</p>
       </div>
       <div class="feature-card">
-        <div class="feature-card__image"></div>
         <h5>Date</h5>
         <p>Sunday, June 6, 2027</p>
       </div>
       <div class="feature-card">
-        <div class="feature-card__image"></div>
         <h5>Time</h5>
-        <p>Ceremony begins at 6:30PM</p>
+        <p>Guest arrival begins at 6:00 PM</p>
+      </div>
+      <div class="feature-card">
+        <h5>Additional Events</h5>
+        <p><span class="feature-card__line">Friends party, June&nbsp;4,&nbsp;evening</span><span class="feature-card__line">Family gathering, June&nbsp;5,&nbsp;noon</span></p>
       </div>
     </div>
   </section>
@@ -77,14 +77,15 @@
           <a href="https://maps.app.goo.gl/wBSHnDRQ7KYnw8RE8" target="_blank" rel="noopener"><strong>The Palm House</strong>, 1000 Washington Ave, Brooklyn, NY 11225</a>
         </p>
         <p style="margin-top: 16px">The ceremony will take place outdoors in the garden, followed by cocktail hour by the lily ponds. Dinner and dancing will be held indoors in the Palm House.</p>
-        <p style="margin-top: 16px">The Brooklyn Botanic Garden is easily accessible by car or NYC public transit. Parking is available onsite for guests.</p>
-        <p style="margin-top: 16px">We will have a shuttle bus at the <a href="https://maps.app.goo.gl/TtYHqvUwwgWSKzzeA" target="_blank" rel="noopener">Hampton Inn Downtown/Brooklyn</a> (where our hotel block is) that will transport guests to and from the venue. Guests are welcome to take the shuttle bus even if they’re not staying in our hotel block.</p>
+        <p style="margin-top: 16px">Please enter the venue at the given address, 1000 Washington Ave, and not the public entrance of the garden.</p>
+        <p style="margin-top: 16px">The Brooklyn Botanic Garden is easily accessible by car or NYC public transit. Paid parking is available onsite for guests.</p>
+        <p style="margin-top: 16px">We will have a shuttle bus at the <a href="https://www.hilton.com/en/attend-my-event/nycbohx-90d-3ca7d079-7076-4d48-a6b5-4d17a7455ca7/" target="_blank" rel="noopener">Hampton Inn Downtown/Brooklyn</a> (where our hotel block is) that will transport guests to and from the venue. If you are staying in our hotel block, we will reserve a seat for you on the shuttle bus.</p>
       </div>
       <iframe
         class="info-block__map"
-        src="https://www.google.com/maps?q=Brooklyn+Botanic+Garden,+1000+Washington+Ave,+Brooklyn,+NY+11225&output=embed"
+        src="https://www.google.com/maps?q=The+Palm+House,+1000+Washington+Ave,+Brooklyn,+NY+11225&output=embed"
         loading="lazy"
-        title="Map to the Brooklyn Botanic Garden"
+        title="Map to the Palm House at the Brooklyn Botanic Garden"
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
     </section>
@@ -116,7 +117,22 @@
         <img class="info-block__icon" src="assets/vectors/bouquet.svg" alt="" />
         <h3>The Schedule</h3>
         <p>The wedding is on <strong>Sunday, June 6, 2027</strong>.</p>
-        <p style="margin-top: 16px">Transit in NYC can be unpredictable—we recommend planning extra time to travel to the venue to help you arrive on time.</p>
+        <p style="margin-top: 16px">Please arrive at the venue at <strong>6:00 PM</strong>. The ceremony will begin promptly at 6:30 PM. Transit in NYC can be unpredictable—we recommend planning extra time to travel to the venue to help you arrive on time.</p>
+      </div>
+    </section>
+
+    <section class="extra-events">
+      <div class="extra-events__card">
+        <img class="extra-events__icon" src="assets/vectors/disco-ball.svg" alt="" />
+        <h3>Friends Party</h3>
+        <p><strong>Friday evening, June 4, 2027</strong><br /><strong>Exact time and location TBD&mdash;stay tuned!</strong></p>
+        <p>Let&rsquo;s get this party started! We will host a casual get-together on Friday evening with all of our friends to kick-off the wedding weekend. We will notify you all of the final details once they&rsquo;re confirmed. Please let us know if you&rsquo;ll be joining when you RSVP.</p>
+      </div>
+      <div class="extra-events__card">
+        <img class="extra-events__icon" src="assets/vectors/teapot.svg" alt="" />
+        <h3>Family Gathering</h3>
+        <p><strong>Saturday at noon, June 5, 2027</strong><br /><strong>Exact time and location TBD&mdash;stay tuned!</strong></p>
+        <p>We are so thankful for our family members who are flying into NYC to celebrate! We will host a gathering on Saturday at noon so we can see everyone before the big day. We will notify you all of the final details once they&rsquo;re confirmed. Please let us know if you&rsquo;ll be joining when you RSVP.</p>
       </div>
     </section>
 
@@ -127,7 +143,7 @@
       <div class="rsvp-band__overlay"></div>
       <div class="rsvp-band__content">
         <h2>RSVP</h2>
-        <p>We can’t wait to celebrate with you! Please RSVP by February XX, 2027.</p>
+        <p>We can’t wait to celebrate with you! Please RSVP by February 14, 2027.</p>
         <a class="btn-pill" href="https://withjoy.com/alannacalebwedding/rsvp" target="_blank" rel="noopener">RSVP</a>
       </div>
     </section>
@@ -139,6 +155,6 @@
     <span>BROOKLYN, NY</span>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

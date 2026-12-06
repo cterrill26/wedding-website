@@ -8,16 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,700;1,400;1,500;1,700&family=Host+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
 </head>
 <body>
 
   <div class="gate-overlay" id="site-gate">
     <form class="gate-box" id="gate-form">
-      <img class="gate-box__logo" src="assets/vectors/monogram-footer.svg" alt="Alanna &amp; Caleb" />
-      <p>Enter the password to view Alanna &amp; Caleb's wedding site.</p>
+      <img class="gate-box__logo" src="assets/vectors/monogram-nav.svg" alt="Alanna &amp; Caleb" />
+      <p>Please enter the password to view Alanna &amp; Caleb&rsquo;s wedding website</p>
       <input type="password" id="gate-password" placeholder="Password" autocomplete="off" required />
-      <button class="btn-pill" type="submit">Enter</button>
       <p class="gate-box__error" id="gate-error" hidden>Incorrect password, please try again.</p>
     </form>
   </div>
@@ -53,6 +52,7 @@
   <main>
     <section class="info-block info-block--accommodations">
       <div>
+        <img class="info-block__icon" src="assets/vectors/bed.svg" alt="" />
         <h3>Accommodations</h3>
         <p>There are lots of housing options in the NYC area. We recommend looking for hotels or Airbnbs in Manhattan, Brooklyn, or Jersey City.</p>
         <p style="margin-top: 16px">Here are some considerations that can help you decide where to stay:</p>
@@ -74,19 +74,22 @@
           <p><strong>HOTEL BLOCK</strong></p>
           <p style="margin-top: 12px">We have a 25 room hotel block at the <a href="https://www.hilton.com/en/hotels/nycbohx-hampton-brooklyn-downtown/" target="_blank" rel="noopener">Hampton Inn Downtown/Brooklyn</a>! This hotel is just a 20 minute drive or subway ride to the venue, and it’s in a convenient location to transit into Manhattan.</p>
           <p style="margin-top: 12px">The hotel block is for <strong>June 5 to June 7</strong>. Guests who want to arrive earlier or stay longer should contact the hotel directly at (718) 875-8800 to check availability.</p>
-          <p style="margin-top: 12px">The deadline to book a room within our block is <strong>May 6, 2027</strong> at 5PM EST. You can use our group code “90D” or our <a href="https://www.hilton.com/en/attend-my-event/nycbohx-90d-3ca7d079-7076-4d48-a6b5-4d17a7455ca7/" target="_blank" rel="noopener">custom booking link</a>.</p>
-          <p style="margin-top: 12px">Our shuttle bus will transport guests to and from the venue at this location. Guests who are not staying at this hotel are welcome to ride in our shuttle bus.</p>
+          <p style="margin-top: 12px">The deadline to book a room within our block is <strong>May 6, 2027</strong> at 5:00 PM EST. You can use our group code “90D” or our <a href="https://www.hilton.com/en/attend-my-event/nycbohx-90d-3ca7d079-7076-4d48-a6b5-4d17a7455ca7/" target="_blank" rel="noopener">custom booking link</a>.</p>
+          <p style="margin-top: 12px">Our shuttle bus will transport guests to and from the venue at this location. If you are staying in our hotel block, we will reserve a seat for you on our shuttle bus.</p>
         </div>
+        <a class="btn-pill btn-pill--center" href="https://www.hilton.com/en/attend-my-event/nycbohx-90d-3ca7d079-7076-4d48-a6b5-4d17a7455ca7/" target="_blank" rel="noopener" style="margin-top: 32px">Book our hotel block</a>
       </div>
     </section>
 
     <section class="info-block info-block--flights">
       <div>
+        <img class="info-block__icon" src="assets/vectors/plane.svg" alt="" />
         <h3>Flights</h3>
         <p>There are 3 airports in the NYC area: <a href="https://maps.app.goo.gl/d8Jxp1PEU9GL8A7o7" target="_blank" rel="noopener">John F Kennedy International Airport</a>, <a href="https://maps.app.goo.gl/BfZjc5KZ7B936f9g7" target="_blank" rel="noopener">LaGuardia Airport</a>, and <a href="https://maps.app.goo.gl/xsCkiLe95Wy8fzDY6" target="_blank" rel="noopener">Newark Liberty International Airport</a>.</p>
         <p style="margin-top: 16px">We recommend flying into JFK because it has many flight options, has direct public transit connection into the city, and is closest to the venue.</p>
       </div>
       <div>
+        <img class="info-block__icon" src="assets/vectors/taxi.svg" alt="" />
         <h3>Transportation</h3>
         <p>NYC has a robust public transportation system that we encourage you to use! The subways and buses don’t require a special card for you to ride, you can simply use tap-to-pay.</p>
         <p style="margin-top: 16px">We also don’t recommend you to rent a car—traffic can be very congested, and parking can be expensive and difficult to find. To drive around, you can call an Uber/Lyft or taxi.</p>
@@ -96,7 +99,7 @@
     <section class="reccs">
       <div class="reccs__heading">
         <h2>Need recommendations?</h2>
-        <p>Here are some of our favorite things in NYC!</p>
+        <p>Here are some of the things we love in NYC!</p>
       </div>
       <div class="reccs__grid">
         <div class="reccs__card">
@@ -104,20 +107,24 @@
             <h3>Alanna’s List</h3>
             <img src="assets/vectors/alanna-head.svg" alt="" />
           </div>
-          <p><strong>Favorite slice:</strong> <a href="https://maps.app.goo.gl/D3FWUo6D5zLDd53M9" target="_blank" rel="noopener">L’Industrie Pizzeria</a> in West Village</p>
-          <p><strong>Favorite ice cream:</strong> <a href="https://maps.app.goo.gl/VpW5iZrCPJAP8qwY6" target="_blank" rel="noopener">Caffè Panna</a> in Gramercy Park</p>
-          <p><strong>Favorite bakery:</strong> <a href="https://maps.app.goo.gl/fGt7BJ6VXoxz3oiZ9" target="_blank" rel="noopener">Radio Bakery</a> in Greenpoint</p>
-          <p><strong>Favorite restaurant:</strong> <a href="https://maps.app.goo.gl/hqePcU92HZ7KRP9p8" target="_blank" rel="noopener">Bánh Anh Em</a> in East Village</p>
+          <p><strong>New York slice:</strong> <a href="https://maps.app.goo.gl/D3FWUo6D5zLDd53M9" target="_blank" rel="noopener">L’Industrie Pizzeria</a> in West Village</p>
+          <p><strong>Ice cream:</strong> <a href="https://maps.app.goo.gl/VpW5iZrCPJAP8qwY6" target="_blank" rel="noopener">Caffè Panna</a> in Gramercy Park</p>
+          <p><strong>Bakery:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Radio+Bakery+Prospect+Heights+Brooklyn" target="_blank" rel="noopener">Radio Bakery</a> in Prospect Heights</p>
+          <p><strong>Restaurants:</strong> <a href="https://maps.app.goo.gl/hqePcU92HZ7KRP9p8" target="_blank" rel="noopener">Bánh Anh Em</a> in East Village, <a href="https://www.google.com/maps/search/?api=1&amp;query=Forma+Pasta+Factory+Fort+Greene+Brooklyn" target="_blank" rel="noopener">Forma Pasta Factory</a> in Fort Greene, <a href="https://www.google.com/maps/search/?api=1&amp;query=DubuHaus+Koreatown+New+York" target="_blank" rel="noopener">DubuHaus</a> in KTown</p>
+          <p><strong>Broadway musical:</strong> <a href="https://hamiltonmusical.com/new-york/" target="_blank" rel="noopener">Hamilton</a></p>
+          <p><strong>Museum:</strong> <a href="https://whitney.org/" target="_blank" rel="noopener">Whitney Museum of American Art</a> in Meatpacking District</p>
         </div>
         <div class="reccs__card">
           <div class="reccs__card-head">
             <h3>Caleb’s List</h3>
             <img src="assets/vectors/caleb-head.svg" alt="" />
           </div>
-          <p><strong>Favorite slice:</strong> <a href="https://maps.app.goo.gl/DF4n8KVAd5LLqDhZ7" target="_blank" rel="noopener">Luigi’s Pizza</a> in South Slope</p>
-          <p><strong>Favorite ice cream:</strong> <a href="https://maps.app.goo.gl/u4Rs5wuA6eNtXrvS7" target="_blank" rel="noopener">Brooklyn Ice Cream Factory</a> in DUMBO</p>
-          <p><strong>Favorite bakery:</strong> <a href="https://maps.app.goo.gl/fq41fSZctK4cp9za7" target="_blank" rel="noopener">L’Appartement 4F</a> in Brooklyn Heights</p>
-          <p><strong>Favorite restaurant:</strong> <a href="https://maps.app.goo.gl/hd5y7xZ4JMDqtJKZA" target="_blank" rel="noopener">COQODAQ</a> in Flatiron</p>
+          <p><strong>New York slice:</strong> <a href="https://maps.app.goo.gl/DF4n8KVAd5LLqDhZ7" target="_blank" rel="noopener">Luigi’s Pizza</a> in South Slope</p>
+          <p><strong>Ice cream:</strong> <a href="https://maps.app.goo.gl/u4Rs5wuA6eNtXrvS7" target="_blank" rel="noopener">Brooklyn Ice Cream Factory</a> in DUMBO</p>
+          <p><strong>Bakery:</strong> <a href="https://maps.app.goo.gl/fq41fSZctK4cp9za7" target="_blank" rel="noopener">L’Appartement 4F</a> in Brooklyn Heights</p>
+          <p><strong>Restaurants:</strong> <a href="https://maps.app.goo.gl/hd5y7xZ4JMDqtJKZA" target="_blank" rel="noopener">COQODAQ</a> in Flatiron, <a href="https://www.google.com/maps/search/?api=1&amp;query=Chama+Mama+Brooklyn+Heights" target="_blank" rel="noopener">Chama Mama</a> in Brooklyn Heights, <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy+Squared+Pizza+East+Village" target="_blank" rel="noopener">Emmy Squared Pizza</a> in East Village</p>
+          <p><strong>Broadway musical:</strong> <a href="https://hadestown.com/" target="_blank" rel="noopener">Hadestown</a></p>
+          <p><strong>Museum:</strong> <a href="https://www.amnh.org/" target="_blank" rel="noopener">American Museum of Natural History</a> in Upper West Side</p>
         </div>
       </div>
     </section>
@@ -129,7 +136,7 @@
       <div class="rsvp-band__overlay"></div>
       <div class="rsvp-band__content">
         <h2>RSVP</h2>
-        <p>We can’t wait to celebrate with you! Please RSVP by February XX, 2027.</p>
+        <p>We can’t wait to celebrate with you! Please RSVP by February 14, 2027.</p>
         <a class="btn-pill" href="https://withjoy.com/alannacalebwedding/rsvp" target="_blank" rel="noopener">RSVP</a>
       </div>
     </section>
@@ -141,6 +148,6 @@
     <span>BROOKLYN, NY</span>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
