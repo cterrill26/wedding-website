@@ -8,7 +8,8 @@ Changes made on the site that the Figma file doesn't have yet. Tick items off on
 - [ ] **Home → "Alanna & Caleb" banner logo no longer runs off the screen edges** on tablet and mobile.
   - Figma tablet: the logo is 824 wide in the 800 frame (x = −12). Make it fit inside the frame with 40px side margins (720 wide).
   - Figma mobile: the logo is 382 wide in the 375 frame (x = −27). Make it fit with 24px side margins (327 wide).
-  - Date and venue text stay pinned to the logo's top-left and bottom-right corners.
+  - Tablet: date 5% in from the logo's left edge (Figma: 7.3%), venue 7.4% in from the right as in Figma; text 14px at 800 wide.
+  - Mobile: the site's banner text is larger than Figma's (about 10.5px on a 375 phone vs Figma's 8px), so it sits in the corners instead: date at the top-left corner, nudged 2% of the logo width past the logo's left edge to clear the "A"; venue at the bottom-right corner. The date keeps about 1.1 letter-heights of space from the lettering, the venue about 2.6.
 
 - [ ] **Details → "Additional Events" card text:** one line per event, with a small gap (about 0.35 × text size) between them:
   "Friends party: June 4 evening" / "Family gathering: June 5 noon".
@@ -22,6 +23,8 @@ Changes made on the site that the Figma file doesn't have yet. Tick items off on
   - Figma says "Friday, June 4, 2027" / "Saturday, June 5, 2027" and "Time and location TBD—stay tuned!".
 
 - [ ] **Password page → text field:** typed text is coral (#FF5656), the same color as the box around it, and the "Password" placeholder is coral at 60% opacity. No white outline when the field is selected.
+
+- [ ] **FAQ → "Can I bring a date?" answer:** "Please check your RSVP form for plus ones!" (Figma: "Please check your invitation for plus ones!").
 
 ## Earlier differences from Figma (already on the site)
 

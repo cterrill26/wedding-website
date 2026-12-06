@@ -514,7 +514,10 @@ body.nav-open {
 .home-header__art {
   position: relative;
   z-index: 2;
-  width: min(92vw, calc(80vh * 1.31));
+  /* desktop: leave room for the date/venue that hang outside the logo
+     (they span -10.7% .. 108.3% of the logo width) */
+  width: min(calc((100vw - 2 * var(--container-pad)) / 1.19), calc(80vh * 1.31));
+  container-type: inline-size;
   will-change: transform;
 }
 
@@ -552,22 +555,44 @@ body.nav-open {
   position: absolute;
   z-index: 2;
   color: var(--white);
-  font-size: clamp(18px, 2.2vw, 28px);
+  font-size: 2.79cqi; /* Figma desktop: 24.5px on an 878px logo */
   line-height: 1.4;
   letter-spacing: 0.05em; /* Figma: 5% (1.226px at 24.5px) */
   white-space: nowrap;
 }
 
 .home-header__meta--date {
-  top: 3%;
-  left: 3%;
+  /* positions from Figma, relative to the logo; 0.7em centers the line on the caps */
+  top: calc(15% - 0.7em);
+  left: -10.7%;
   text-align: left;
 }
 
 .home-header__meta--venue {
-  bottom: 3%;
-  right: 3%;
+  bottom: calc(12.2% - 0.7em);
+  right: -8.3%;
   text-align: right;
+}
+
+/* Tablet: Figma tablet frame places the text just inside the logo */
+@media (min-width: 641px) and (max-width: 980px) {
+  .home-header__art {
+    width: min(92vw, calc(80vh * 1.31));
+  }
+
+  .home-header__meta {
+    font-size: 1.95cqi; /* 14px at 800 wide, scales with the logo */
+  }
+
+  .home-header__meta--date {
+    top: calc(14.7% - 0.7em);
+    left: 5%;
+  }
+
+  .home-header__meta--venue {
+    bottom: calc(6.6% - 0.7em);
+    right: 7.4%;
+  }
 }
 
 .home-photos {
@@ -1248,12 +1273,19 @@ body.lightbox-open {
   }
 
   .home-header__meta {
-    font-size: clamp(10px, 2.8vw, 13px);
+    font-size: min(13px, 3.2cqi); /* 10.5px on a 375 phone, scales with the logo */
   }
 
+  .home-header__art {
+    width: min(92vw, calc(80vh * 1.31));
+  }
+
+  /* site's mobile text is larger than Figma's: date in the top-left corner,
+     nudged just past the logo's left edge to clear the "A"; venue in the
+     bottom-right corner */
   .home-header__meta--date {
     top: 0;
-    left: 0;
+    left: -2%;
   }
 
   .home-header__meta--venue {
