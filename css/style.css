@@ -549,7 +549,8 @@ body.nav-open {
   z-index: 2;
   color: var(--white);
   font-size: clamp(18px, 2.2vw, 28px);
-  letter-spacing: -0.5px;
+  line-height: 1.4;
+  letter-spacing: 0.05em; /* Figma: 5% (1.226px at 24.5px) */
   white-space: nowrap;
 }
 
@@ -859,6 +860,9 @@ body.lightbox-open {
 /* Stacked lines in one card with a small gap (Details: Additional Events) */
 .feature-card__line {
   display: block;
+  white-space: nowrap;
+  /* one line per event: shrink only when the card is too narrow */
+  font-size: min(1em, 7.2cqi);
 }
 
 .feature-card__line + .feature-card__line {
@@ -1258,8 +1262,8 @@ body.lightbox-open {
   }
 
   .nav-tile__icon {
-    width: 42px;
-    height: 42px;
+    width: 32px;
+    height: 32px;
   }
 
   .gallery__grid,
@@ -1741,6 +1745,8 @@ body.lightbox-open {
 
   .feature-cards {
     margin-top: 48px;
+    /* wider last card so "Additional Events" fits one line per event */
+    grid-template-columns: 1fr 1fr 1fr 1.25fr;
   }
 
   .feature-card {
@@ -1905,4 +1911,11 @@ body.lightbox-open {
   .rsvp-band .btn-pill { font-size: 12px; }
 
   .site-footer { font-size: 11px; }
+}
+
+/* Details "Additional Events" card: room for one-line events */
+.feature-card--events {
+  container-type: inline-size;
+  padding-left: 16px;
+  padding-right: 16px;
 }

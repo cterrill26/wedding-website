@@ -10,10 +10,11 @@ Changes made on the site that the Figma file doesn't have yet. Tick items off on
   - Figma mobile: the logo is 382 wide in the 375 frame (x = −27). Make it fit with 24px side margins (327 wide).
   - Date and venue text stay pinned to the logo's top-left and bottom-right corners.
 
-- [ ] **Details → "Additional Events" card text** is now two lines:
-  "Friends party, June 4, evening" / "Family gathering, June 5, noon".
-  Small gap between the two event lines: about 0.35 × the text size (7px desktop, 6px tablet, 5px mobile).
+- [ ] **Details → "Additional Events" card text:** one line per event, with a small gap (about 0.35 × text size) between them:
+  "Friends party: June 4 evening" / "Family gathering: June 5 noon".
   Figma says "Friends party on June 4" / "Family gathering on June 5".
+  - Desktop: the Additional Events card is wider than the other three (columns 1 : 1 : 1 : 1.25) and has 16px left/right padding, so the lines fit on one line.
+  - Tablet and mobile: the lines fit at the normal text size; card padding left/right is 16px.
 
 - [ ] **Details → Friends Party / Family Gathering headers** (the bold lines under each title):
   - Friends Party: "Friday evening, June 4, 2027" / "Exact time and location TBD—stay tuned!"
@@ -26,6 +27,6 @@ Changes made on the site that the Figma file doesn't have yet. Tick items off on
 - [ ] **FAQ couple drawing has no motion:** it scrolls with the page and doesn't move relative to the questions. Nothing to change in Figma unless a prototype animation exists.
 - [ ] **Home banner fills the whole screen on desktop/tablet** (browser height minus nav). Figma uses a fixed-height banner. Mobile is not full-screen.
 - [ ] **Mobile menu opens as a full-page overlay.** Figma only covers the banner.
-- [ ] **Home nav-tile icons are larger:** 72px on desktop, 42px on mobile.
+- [ ] **Home nav-tile icon sizes:** 72px on desktop, 48px on tablet, 32px on mobile (mobile reduced from 42px on 2026-12-06).
 - [ ] **Mobile text is about 1px larger than Figma** (e.g. body 15px instead of 14px, small text 13px instead of 12px).
 - [ ] **Text typo:** Figma says "reccomendations"; the site uses "recommendations".
