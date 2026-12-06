@@ -18,7 +18,6 @@
   --font-body: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
 
   --nav-height: 73px;
-  --container-max: 1200px;
   --container-pad: clamp(24px, 5vw, 64px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,13 +65,6 @@ ul {
 
 p {
   margin: 0;
-}
-
-.container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding-left: var(--container-pad);
-  padding-right: var(--container-pad);
 }
 
 /* ===================================================================
@@ -332,15 +324,12 @@ body.nav-open {
   font-style: italic;
   font-weight: 700;
   font-size: clamp(42px, 7vw, 85px);
-  line-height: 1.1;
   letter-spacing: -1.5px;
   margin: 0 0 20px;
 }
 
 .hero p {
-  font-size: clamp(18px, 2.4vw, 32px);
   letter-spacing: -0.3px;
-  line-height: 1.3;
 }
 
 /* ===================================================================
@@ -842,7 +831,6 @@ body.lightbox-open {
   background: var(--olive-light);
   border-radius: 16px;
   padding: 30px;
-  min-height: 181px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -931,12 +919,6 @@ body.lightbox-open {
   grid-template-columns: 1fr 1fr;
 }
 
-.info-block__icon {
-  width: 64px;
-  height: auto;
-  margin-bottom: 24px;
-}
-
 .info-block h3 {
   font-family: var(--font-display);
   font-style: italic;
@@ -944,11 +926,6 @@ body.lightbox-open {
   font-size: 50px;
   letter-spacing: -1.5px;
   margin: 0 0 20px;
-}
-
-.info-block p {
-  font-size: 20px;
-  line-height: 1.5;
 }
 
 .info-block a {
@@ -980,20 +957,16 @@ body.lightbox-open {
 .schedule-row {
   background: var(--olive-light);
   border-radius: 16px;
-  padding: 26px 30px;
 }
 
 .schedule-row h5 {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 700;
-  font-size: 22px;
-  margin: 0 0 8px;
   color: var(--olive-dark);
 }
 
 .schedule-row p {
-  font-size: 15px;
   color: var(--olive-dark);
 }
 
@@ -1023,8 +996,6 @@ body.lightbox-open {
 
 .hotel-block-note {
   margin-top: 24px;
-  font-size: 18px;
-  line-height: 1.5;
 }
 
 .hotel-block-note strong {
@@ -1051,10 +1022,6 @@ body.lightbox-open {
   margin: 0 0 16px;
 }
 
-.reccs__heading p {
-  font-size: clamp(18px, 2vw, 32px);
-}
-
 .reccs__grid {
   max-width: 1360px;
   margin: 0 auto;
@@ -1067,7 +1034,6 @@ body.lightbox-open {
 .reccs__card {
   background: var(--cream-hero);
   border-radius: 15px;
-  padding: 48px;
 }
 
 .reccs__card-head {
@@ -1093,8 +1059,6 @@ body.lightbox-open {
 
 .reccs__card p {
   color: var(--coral);
-  font-size: 18px;
-  line-height: 1.7;
   margin-bottom: 10px;
 }
 
@@ -1174,59 +1138,6 @@ body.lightbox-open {
 }
 
 /* ===================================================================
-   RSVP page
-=================================================================== */
-
-.rsvp-hero-section {
-  background: var(--blue-dark);
-  flex: 1;
-  min-height: 480px;
-  padding: 100px var(--container-pad);
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-}
-
-.rsvp-hero-section__inner {
-  display: flex;
-  align-items: stretch;
-  gap: 64px;
-  width: 100%;
-  max-width: var(--container-max);
-}
-
-.rsvp-hero-section__text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  text-align: center;
-}
-
-.rsvp-hero-section h3 {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 28px;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  margin: 0;
-}
-
-.rsvp-hero-section__photo {
-  flex: 1;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.rsvp-hero-section__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ===================================================================
    Responsive
 =================================================================== */
 
@@ -1298,23 +1209,10 @@ body.lightbox-open {
   .gallery__col:nth-child(2) { aspect-ratio: 608 / 713; }
   .gallery__col:nth-child(3) { aspect-ratio: 608 / 434; }
 
-  .feature-cards {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .info-block,
   .info-block--flights,
   .extra-events {
     grid-template-columns: 1fr;
-  }
-
-  .extra-events__icon {
-    height: 100px;
-  }
-
-  .info-block--venue .info-block__map,
-  .info-block--accommodations .info-block__map {
-    order: -1;
   }
 
   .reccs__grid {
@@ -1331,24 +1229,9 @@ body.lightbox-open {
     margin: 0 auto;
   }
 
-  .rsvp-hero-section__inner {
-    flex-direction: column;
-  }
-
-  .rsvp-hero-section__photo {
-    flex: none;
-    height: 320px;
-  }
-
-  .rsvp-hero-section__photo img {
-    object-position: center 20%;
-  }
 }
 
 @media (max-width: 640px) {
-  .extra-events__icon {
-    height: 80px;
-  }
 
   .home-header {
     min-height: 0;
@@ -1372,23 +1255,6 @@ body.lightbox-open {
 
   .feature-cards {
     grid-template-columns: 1fr;
-  }
-
-  .nav-tiles {
-    padding: 40px 24px;
-  }
-
-  .nav-tiles__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .nav-tile {
-    min-height: 140px;
-    padding: 20px 12px;
-    gap: 10px;
-    font-size: 20px;
-    border-radius: 20px;
   }
 
   .nav-tile__icon {
@@ -1417,10 +1283,6 @@ body.lightbox-open {
     --bg-y: 59.5%;
   }
 
-  .site-footer {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
 }
 
 /* ===================================================================
@@ -1451,10 +1313,8 @@ body.lightbox-open {
   }
 
   .hero p {
-    font-size: 16px;
     line-height: 1.2;
     letter-spacing: -0.16px;
-    max-width: 273px;
     margin: 0 auto;
   }
 
@@ -1473,12 +1333,10 @@ body.lightbox-open {
   }
 
   .feature-card h5 {
-    font-size: 16px;
     letter-spacing: 0;
   }
 
   .feature-card p {
-    font-size: 14px;
     line-height: 1.2;
     letter-spacing: 0;
   }
@@ -1503,7 +1361,6 @@ body.lightbox-open {
 
   .info-block h3,
   .extra-events__card h3 {
-    font-size: 24px;
     line-height: 1.2;
     letter-spacing: -0.72px;
     margin: 0 0 16px;
@@ -1512,17 +1369,12 @@ body.lightbox-open {
   .info-block p,
   .extra-events__card p,
   .hotel-block-note {
-    font-size: 14px;
     line-height: 1.2;
   }
 
   .info-block [style*="margin-top: 16px"],
   .hotel-block-note [style*="margin-top: 12px"] {
     margin-top: 17px !important;
-  }
-
-  .info-block--accommodations ul {
-    gap: 2px;
   }
 
   .info-block__map {
@@ -1559,14 +1411,12 @@ body.lightbox-open {
   }
 
   .schedule-row h5 {
-    font-size: 16px;
     line-height: 1;
     letter-spacing: -0.24px;
     margin: 0 0 16px;
   }
 
   .schedule-row p {
-    font-size: 12px;
     line-height: 1.2;
     letter-spacing: -0.12px;
   }
@@ -1581,14 +1431,12 @@ body.lightbox-open {
   }
 
   .reccs__heading h2 {
-    font-size: 24px;
     line-height: 1.2;
     letter-spacing: -0.72px;
     margin: 0 0 9px;
   }
 
   .reccs__heading p {
-    font-size: 16px;
     line-height: 1.2;
   }
 
@@ -1604,16 +1452,11 @@ body.lightbox-open {
     margin-bottom: 16px;
   }
 
-  .reccs__card-head h3 {
-    font-size: 16px;
-  }
-
   .reccs__card-head img {
     width: 44px;
   }
 
   .reccs__card p {
-    font-size: 14px;
     line-height: 1.2;
     margin-bottom: 12px;
   }
@@ -1633,13 +1476,11 @@ body.lightbox-open {
   }
 
   .faq-row h5 {
-    font-size: 16px;
     line-height: 1;
     margin: 0 0 12px;
   }
 
   .faq-row p {
-    font-size: 12px;
     line-height: 1.2;
   }
 
@@ -1648,7 +1489,6 @@ body.lightbox-open {
   }
 
   .thank-you p {
-    font-size: 14px;
     line-height: 1.2;
   }
 
@@ -1663,13 +1503,11 @@ body.lightbox-open {
 
   .rsvp-band h2,
   .rsvp-band h3 {
-    font-size: 24px;
     line-height: 1.2;
     letter-spacing: -0.72px;
   }
 
   .rsvp-band p {
-    font-size: 12px;
     line-height: 1.2;
     letter-spacing: -0.12px;
     max-width: 313px;
@@ -1677,7 +1515,6 @@ body.lightbox-open {
 
   .btn-pill,
   .rsvp-band .btn-pill {
-    font-size: 11px;
     letter-spacing: 1.1px;
     padding: 17px 30px;
   }
@@ -1692,7 +1529,6 @@ body.lightbox-open {
     padding: 30px 24px;
     gap: 17px;
     flex-wrap: nowrap;
-    font-size: 10px;
     letter-spacing: -0.1px;
   }
 
@@ -2009,7 +1845,6 @@ body.lightbox-open {
 
 @media (max-width: 640px) {
   .info-block--accommodations ul {
-    font-size: 14px;
     gap: 2px;
   }
 
