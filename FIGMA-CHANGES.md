@@ -26,6 +26,11 @@ Changes made on the site that the Figma file doesn't have yet. Tick items off on
 
 - [ ] **FAQ → "Can I bring a date?" answer:** "Please check your RSVP form for plus ones!" (Figma: "Please check your invitation for plus ones!").
 
+- [ ] **Travel → Hotel block text:**
+  - "We have a hotel block at the Hampton Inn Downtown/Brooklyn!" (Figma: "We have a 25 room hotel block…").
+  - "The hotel block is from **June 3 to June 8**. You may customize the days of your stay by clicking “Edit stay” and selecting your preferred dates. If you have additional questions, contact the hotel directly at (718) 875-8800." (Figma: June 5 to June 7, and "Guests who want to arrive earlier or stay longer should contact the hotel directly at (718) 875-8800 to check availability.")
+  - Booking deadline: "**May 7, 2027** at 5:00 PM EST" (Figma: May 6, 2027).
+
 ## Earlier differences from Figma (already on the site)
 
 - [ ] **FAQ question order:** use the mobile order everywhere. Figma desktop has "Is there parking?" before "What time should I arrive?"; swap them on desktop.
