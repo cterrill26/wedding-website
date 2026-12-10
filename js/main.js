@@ -10,6 +10,8 @@
     if (window.localStorage.getItem(GATE_KEY) === "true") {
       gate.classList.add("is-hidden");
     } else {
+      // keep the page behind the password screen from scrolling
+      document.documentElement.classList.add("gate-locked");
       var gateForm = document.getElementById("gate-form");
       var gateInput = document.getElementById("gate-password");
       var gateError = document.getElementById("gate-error");
@@ -19,6 +21,8 @@
         if (gateInput.value.trim().toLowerCase() === GATE_PASSWORD) {
           window.localStorage.setItem(GATE_KEY, "true");
           gate.classList.add("is-hidden");
+          document.documentElement.classList.remove("gate-locked");
+          window.scrollTo(0, 0);
         } else {
           gateError.hidden = false;
           gateInput.value = "";

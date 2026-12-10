@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,700;1,400;1,500;1,700&family=Host+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=25" />
+  <link rel="stylesheet" href="css/style.css?v=30" />
 </head>
 <body>
 
@@ -16,7 +16,10 @@
     <form class="gate-box" id="gate-form">
       <img class="gate-box__logo" src="assets/vectors/monogram-nav.svg" alt="Alanna &amp; Caleb" />
       <p>Please enter the password to view Alanna &amp; Caleb&rsquo;s wedding website</p>
-      <input type="password" id="gate-password" placeholder="Password" autocomplete="off" required />
+      <div class="gate-box__field">
+        <input type="password" id="gate-password" placeholder="Password" autocomplete="off" required />
+        <button type="submit" class="gate-box__submit" aria-label="Enter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
       <p class="gate-box__error" id="gate-error" hidden>Incorrect password, please try again.</p>
     </form>
   </div>
@@ -122,7 +125,7 @@
           <p><strong>New York slice:</strong> <a href="https://maps.app.goo.gl/DF4n8KVAd5LLqDhZ7" target="_blank" rel="noopener">Luigi’s Pizza</a> in South Slope</p>
           <p><strong>Ice cream:</strong> <a href="https://maps.app.goo.gl/u4Rs5wuA6eNtXrvS7" target="_blank" rel="noopener">Brooklyn Ice Cream Factory</a> in DUMBO</p>
           <p><strong>Bakery:</strong> <a href="https://maps.app.goo.gl/fq41fSZctK4cp9za7" target="_blank" rel="noopener">L’Appartement 4F</a> in Brooklyn Heights</p>
-          <p><strong>Restaurants:</strong> <a href="https://maps.app.goo.gl/hd5y7xZ4JMDqtJKZA" target="_blank" rel="noopener">COQODAQ</a> in Flatiron, <a href="https://www.google.com/maps/search/?api=1&amp;query=Chama+Mama+Brooklyn+Heights" target="_blank" rel="noopener">Chama Mama</a> in Brooklyn Heights, <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy+Squared+Pizza+East+Village" target="_blank" rel="noopener">Emmy Squared Pizza</a> in East Village</p>
+          <p><strong>Restaurants:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Chama+Mama+Brooklyn+Heights" target="_blank" rel="noopener">Chama Mama</a> in Brooklyn Heights, <a href="https://www.google.com/maps/search/?api=1&amp;query=Emmy+Squared+Pizza+East+Village" target="_blank" rel="noopener">Emmy Squared Pizza</a> in East Village, <a href="https://maps.app.goo.gl/pmL7xXrt17vCfmoK8" target="_blank" rel="noopener">Red Hook Tavern</a> in Red Hook</p>
           <p><strong>Broadway musical:</strong> <a href="https://hadestown.com/" target="_blank" rel="noopener">Hadestown</a></p>
           <p><strong>Museum:</strong> <a href="https://www.amnh.org/" target="_blank" rel="noopener">American Museum of Natural History</a> in Upper West Side</p>
         </div>
@@ -148,6 +151,6 @@
     <span>BROOKLYN, NY</span>
   </footer>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
